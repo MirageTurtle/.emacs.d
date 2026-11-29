@@ -6,6 +6,6 @@
 (use-package nix-mode
   :straight t
   :defer t
-  :mode "\\.nix\\'")
+  :commands nix-mode)
 
 (provide 'init-nix)

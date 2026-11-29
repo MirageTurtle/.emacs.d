@@ -4,7 +4,7 @@
 (use-package dockerfile-mode
   :straight t
   :defer t
-  :mode ("Dockerfile\\'" . dockerfile-ts-mode))
+  :commands dockerfile-mode)
 
 
 (provide 'init-docker)

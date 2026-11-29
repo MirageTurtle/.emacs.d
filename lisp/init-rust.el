@@ -9,7 +9,7 @@
 
 (use-package rust-mode
   :straight t
-  :mode ("\\.rs\\'" . rust-mode)
+  :commands rust-mode
   :config
   :custom
   (rust-indent-where-clause t)

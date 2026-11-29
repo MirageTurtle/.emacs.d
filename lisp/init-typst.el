@@ -8,7 +8,7 @@
 ;; Code:
 (use-package typst-ts-mode
   :straight t
-  :mode ("\\.typ\\'" . typst-ts-mode)
+  :commands typst-ts-mode
   :hook
   (typst-ts-mode . show-paren-mode) ; highlight electric pair in Typst mode
   (typst-ts-mode . hs-minor-mode) ; fold code block in Typst mode

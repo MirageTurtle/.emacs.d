@@ -12,8 +12,7 @@
   :config
   (reformatter-define go-format
     :program "gofmt"
-    :args '("-s"))
-  (add-to-list 'auto-mode-alist '("\\.go\\'" . go-mode)))
+    :args '("-s")))
 
 
 ;; ;; dape part

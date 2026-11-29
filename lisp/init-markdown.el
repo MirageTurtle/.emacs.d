@@ -5,8 +5,7 @@
 
 (use-package markdown-ts-mode
   :straight (:type built-in)
-  :mode (("\\.md\\'"       . markdown-ts-mode)
-         ("\\.markdown\\'" . markdown-ts-mode))
+  :commands markdown-ts-mode
   :config
   (require 'markdown-ts-mode-x))
 

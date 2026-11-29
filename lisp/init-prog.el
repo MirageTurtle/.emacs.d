@@ -40,69 +40,6 @@
   (setq dape-buffer-window-arrangement 'right))
 
 
-;; set the default mode for some file types
-;; for every file type, if it is not in auto-mode-alist,
-;; it will be added to auto-mode-alist
-(defun mt/set-default-mode-if-not-exist (ext mode)
-  "Set the default mode for file with extension EXT to MODE if it is not in auto-mode-alist."
-  (unless (assoc ext auto-mode-alist)
-    (add-to-list 'auto-mode-alist (cons ext mode)))
-  (message "Set default mode for %s to %s" ext mode))
-
-
-(defun mt/set-default-mode-even-if-exist (ext mode)
-  "Set the default mode for file with extension EXT to MODE even if it is in auto-mode-alist."
-  (let ((mode-function (if (stringp mode)
-			   (intern mode)
-			 mode)))
-    (if (assoc ext auto-mode-alist)
-	(setcdr (assoc ext auto-mode-alist) mode-function)
-      (add-to-list 'auto-mode-alist (cons ext mode-function)))))
-
-(defun mt/set-default-mode (ext mode)
-  "Set the default mode for file with extension EXT to MODE."
-  (interactive "sExtension: \nSMode: ")
-  (setq ext (concat "\\." ext "\\'"))
-  (mt/set-default-mode-even-if-exist ext mode))
-
-(defvar mt/default-mode-alist
-  (list
-   '("\\.js\\'" . js-ts-mode)
-   '("\\.cjs\\'" . js-ts-mode)
-   '("\\.mjs\\'" . js-ts-mode)
-   '("\\.jsx\\'" . js2-mode)
-   '("\\.ts\\'" . typescript-mode)
-   '("\\.tsx\\'" . typescript-mode)
-   '("\\.json\\'" . json-ts-mode)
-   '("\\.jsonc\\'" . jsonc-mode)
-   '("\\.html\\'" . html-mode)
-   '("\\.css\\'" . css-mode)
-   '("\\.scss\\'" . scss-mode)
-   '("\\.sass\\'" . sass-mode)
-   '("\\.md\\'" . markdown-ts-mode)
-   '("\\.markdown\\'" . markdown-ts-mode)
-   '("\\.py\\'" . python-ts-mode)
-   '("\\.el\\'" . emacs-lisp-mode)
-   '("\\.sh\\'" . shell-script-mode)
-   '("\\.yaml\\'" . yaml-mode)
-   '("\\.yml\\'" . yaml-mode)
-   '("\\.toml\\'" . toml-mode)
-   '("\\.org\\'" . org-mode)
-   '("\\.go\\'" . go-mode)
-   '("\\.rs\\'" . rust-mode)
-   '("\\.lua\\'" . lua-mode)
-   '("\\.sql\\'" . sql-mode)
-   '("\\.cu\\'" . c++-mode)
-   '("\\.hpp\\'" . c++-mode)
-   '("\\.h\\'" . c-mode)
-   '("\\.cuh\\'" . c-mode))
-  "List of default mode for file types.")
-
-(dolist (pair mt/default-mode-alist)
-  (let ((ext (car pair))
-	(mode (cdr pair)))
-    (mt/set-default-mode-if-not-exist ext mode)))
-
 ;; formatter package: apheleia
 (use-package apheleia
   :straight t

@@ -141,6 +141,7 @@
 (require 'init-beancount)
 (require 'init-mermaid)
 (require 'init-lsp-bridge)
+(require 'init-modes) ; after the language files, see its Commentary
 
 ;; (require 'init-bib)
 

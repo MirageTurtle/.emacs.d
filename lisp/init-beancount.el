@@ -3,7 +3,7 @@
 (use-package beancount
   :straight t
   :defer t
-  :mode ("\\.beancount\\'" . beancount-mode))
+  :commands beancount-mode)
 
 (provide 'init-beancount)
 ;;; init-beancount.el ends here

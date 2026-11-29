@@ -12,9 +12,7 @@
 
 ;; (setq sh-basic-offset 4) ; set sh basic indent to 4 spaces (default is 4)
 
-;; set shell-script-mode to use bash-ts-mode
-(add-to-list 'major-mode-remap-alist '(sh-mode . bash-ts-mode))
-(add-to-list 'major-mode-remap-alist '(shell-script-mode . bash-ts-mode))
+;; `bash-ts-mode' is chosen in init-modes.el.
 
 (provide 'init-bash)
 
