@@ -46,7 +46,6 @@
     ("\\.go\\'" . go-mode)
     ("\\.rs\\'" . rust-mode)
     ("Dockerfile\\'" . dockerfile-mode)
-    ("\\.nix\\'" . nix-mode)
     ("\\.typ\\'" . typst-ts-mode)
     ("\\.beancount\\'" . beancount-mode))
   "File name patterns and the major modes to open them in.")

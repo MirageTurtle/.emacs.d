@@ -131,7 +131,6 @@
 (require 'init-json)
 (require 'init-lua)
 (require 'init-markdown)
-(require 'init-nix)
 ;; (require 'init-org)
 (require 'init-org-gtd)
 (require 'init-python)
